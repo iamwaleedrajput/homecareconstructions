@@ -5,11 +5,12 @@ import StatsSection from "./StatsSection";
 import WhyChooseUs from "../home/WhyChooseUs";
 import HaveAnyProject from "../home/HaveAnyPRoject";
 import ValuesSection from "./ValuesSection";
-import { getAboutPage, getGlobal, pageMetadata } from "@/lib/site";
+import { getAboutPage, getGlobal } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
-  const about = await getAboutPage();
-  return pageMetadata(about.seo);
+  const [about, global] = await Promise.all([getAboutPage(), getGlobal()]);
+  return pageMetadata("/about", about.seo, global.siteName);
 }
 
 export default async function page() {

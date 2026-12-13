@@ -11,7 +11,8 @@ import img7 from "../@assets/images/misc/6.jpeg";
 import img8 from "../@assets/images/misc/7.jpeg";
 import type { StaticImageData } from "next/image";
 import Lines from "../components/Lines";
-import { getGalleryPage, getGlobal, pageMetadata } from "@/lib/site";
+import { getGalleryPage, getGlobal } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 const fallbacks: StaticImageData[] = [img, img2, img3, img4, img5, img6, img7, img8];
 
@@ -20,8 +21,8 @@ function imageSrc(image: string | StaticImageData) {
 }
 
 export async function generateMetadata() {
-  const gallery = await getGalleryPage();
-  return pageMetadata(gallery.seo);
+  const [gallery, global] = await Promise.all([getGalleryPage(), getGlobal()]);
+  return pageMetadata("/gallery", gallery.seo, global.siteName);
 }
 
 export default async function page() {

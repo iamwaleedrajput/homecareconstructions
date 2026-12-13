@@ -2,11 +2,12 @@ import { Container } from "@mui/material";
 import Breadcrumb from "../components/Breadcrumb";
 import QuoteCalculator from "./QuoteCalculator";
 import Lines from "../components/Lines";
-import { getGlobal, getPricingPage, getQuotePage, pageMetadata } from "@/lib/site";
+import { getGlobal, getPricingPage, getQuotePage } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
-  const quote = await getQuotePage();
-  return pageMetadata(quote.seo);
+  const [quote, global] = await Promise.all([getQuotePage(), getGlobal()]);
+  return pageMetadata("/calculate-your-quote", quote.seo, global.siteName);
 }
 
 export default async function CalculateYourQuotePage() {

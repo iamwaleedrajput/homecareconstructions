@@ -1,11 +1,10 @@
 import { ImageResponse } from "next/og";
+import { socialPreviewSize } from "@/lib/seo";
 import { getGlobal } from "@/lib/site";
 
-export const alt = "Home Care Constructions — Premium Design, Build & Transform";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const dynamic = "force-dynamic";
 
-export default async function OpenGraphImage() {
+export async function GET() {
   const global = await getGlobal();
   const headline = global.seo.ogHeadline || "Thoughtful spaces.";
   const highlight = global.seo.ogHighlight || "Built to last.";
@@ -127,6 +126,6 @@ export default async function OpenGraphImage() {
         </div>
       </div>
     ),
-    { ...size },
+    socialPreviewSize,
   );
 }

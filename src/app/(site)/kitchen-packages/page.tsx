@@ -2,12 +2,13 @@ import { Container } from "@mui/material";
 import Link from "next/link";
 import Breadcrumb from "../components/Breadcrumb";
 import Lines from "../components/Lines";
-import { getGlobal, getPricingPage, pageMetadata } from "@/lib/site";
+import { getGlobal, getPricingPage } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 import { applyTemplate, formatPrice, whatsappHref } from "@/lib/format";
 
 export async function generateMetadata() {
-  const pricing = await getPricingPage();
-  return pageMetadata(pricing.seo);
+  const [pricing, global] = await Promise.all([getPricingPage(), getGlobal()]);
+  return pageMetadata("/pricing", pricing.seo, global.siteName);
 }
 
 export default async function KitchenPackagesPage() {

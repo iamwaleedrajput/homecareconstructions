@@ -1,5 +1,4 @@
 import { cache } from "react";
-import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
 import { getPayload } from "payload";
 import config from "@payload-config";
@@ -917,17 +916,6 @@ async function fetchEntry(slug: string) {
     console.error("Could not read src/content/site.json", error);
     return null;
   }
-}
-
-export function pageMetadata(seo: SeoContent): Metadata {
-  return {
-    title: seo.metaTitle,
-    description: seo.metaDescription,
-    openGraph: {
-      title: seo.ogTitle || seo.metaTitle,
-      description: seo.ogDescription || seo.metaDescription,
-    },
-  };
 }
 
 export const getGlobal = cache(async () => mapGlobal(await fetchEntry("site")));

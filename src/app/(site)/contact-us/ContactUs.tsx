@@ -3,11 +3,12 @@ import React from "react";
 import ContactForm from "./ContactForm";
 import Breadcrumb from "../components/Breadcrumb";
 import Lines from "../components/Lines";
-import { getContactPage, getGlobal, pageMetadata } from "@/lib/site";
+import { getContactPage, getGlobal } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
-  const contact = await getContactPage();
-  return pageMetadata(contact.seo);
+  const [contact, global] = await Promise.all([getContactPage(), getGlobal()]);
+  return pageMetadata("/contact-us", contact.seo, global.siteName);
 }
 
 export default async function ContactUs() {
