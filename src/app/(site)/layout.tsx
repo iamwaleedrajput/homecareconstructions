@@ -10,7 +10,12 @@ import { getGlobal } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { metadataBase: siteOrigin };
+export const metadata: Metadata = {
+  metadataBase: siteOrigin,
+  verification: {
+    google: "6F-hiBWgHklkRJnkJYy386hrDkgpRlj7S8c9RUInYFo",
+  },
+};
 
 export default async function SiteLayout({
   children,
